@@ -80,7 +80,7 @@ SSH-Login-track
     - FastApi Swagger
     - REST API response of the FAST API (we are using for visualization)
 
-### Future Work
+#### Future Work
 - This architecture can be bettered by 
   - AlphaClient uploading the login attempt count each time into a centralised database. With this, the process is smart enough to collect the information of all the login attempts across the servers in the network. It also able to collect the information if a new server is added.
   - It is appropriate to use queues where AlphaClient puts the messages in the queue for every event generated. Consumer code on the AlphaServer side reads the messages and updates the database. With this, We don't have to track the inventory of the servers with AlphaServer and hit them with the HTTP request. We can also remove the database on AlphaClient to store the count for each day but we need to use an in memory to track the line read for ssh.log.
@@ -90,9 +90,12 @@ SSH-Login-track
 
 #### Snapshots
 - Architecture 
-    - ![Arch](/resources/Architecture.png?raw=true)
+    - ![Arch](https://github.com/sngrmvj/ssh-login-tracker/blob/main/resources/Architecture.png)
 - DB Pointer collection
-    - ![Pointer](/resources/pointer.png?raw=true)
+    - ![Pointer](https://github.com/sngrmvj/ssh-login-tracker/blob/main/resources/pointer.png)
 - DB SSH Attempts collection
-    - ![SSH](/resources/ssh_attempts.png?raw=true)
+    - ![SSH](https://github.com/sngrmvj/ssh-login-tracker/blob/main/resources/ssh_attempts.png)
+- AlphaServer req output 
+    - ![API Resonse](https://github.com/sngrmvj/ssh-login-tracker/blob/main/resources/AlphaServer_host_specific.png)
+
 
